@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranav Raut | Java Full Stack Developer</title>
+
+<style>
+:root{
+  --bg:#0f172a;
+  --card:#020617;
+  --border:#334155;
+  --primary:#6366f1;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ---------- NAV ---------- */
+nav{
+  background:rgba(2,6,23,.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-wrap{
+  max-width:1200px;
+  margin:auto;
+  padding:1rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav h1{
+  font-size:1.2rem;
+  color:var(--primary);
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:1.5rem;
+}
+
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  font-weight:500;
+}
+
+nav a:hover{
+  color:var(--primary);
+}
+
+/* ---------- MAIN ---------- */
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:4rem 1rem;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  margin-bottom:3rem;
+}
+
+.hero h2{
+  font-size:2.8rem;
+  background:linear-gradient(135deg,#818cf8,#a78bfa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:650px;
+  margin-top:.5rem;
+}
+
+/* ---------- SECTION ---------- */
+.section{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:1.5rem;
+  margin-bottom:2rem;
+}
+
+.section h3{
+  margin-bottom:.8rem;
+}
+
+.line{
+  width:70px;
+  height:4px;
+  background:linear-gradient(90deg,#6366f1,#8b5cf6);
+  border-radius:4px;
+  margin-bottom:1rem;
+}
+
+/* ---------- GRID ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+}
+
+.card{
+  background:rgba(15,23,42,.7);
+  border:1px solid var(--border);
+  padding:1rem;
+  border-radius:12px;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  padding:1.5rem;
+  margin-top:3rem;
+}
+
+/* ---------- MOBILE RESPONSIVE (IMPORTANT) ---------- */
+@media (max-width: 600px){
+
+  main{
+    max-width:100%;
+    padding:2rem 1rem;
+  }
+
+  .nav-wrap{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  nav ul{
+    flex-direction:column;
+    width:100%;
+    gap:0.8rem;
+    margin-top:0.7rem;
+  }
+
+  .hero h2{
+    font-size:1.7rem;
+    text-align:center;
+  }
+
+  .hero p{
+    text-align:center;
+  }
+
+  .section{
+    width:100%;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-wrap">
+  
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero">
+  <h2>Pranav Rajendra Raut</h2>
+  <p>Java Full Stack Developer</p>
+</section>
+
+<section id="about" class="section">
+  <h3>About</h3>
+  <div class="line"></div>
+  <p>
+    Highly motivated Java Full Stack Developer with 6+ months of internship
+    experience at Sphinx Solutions Pvt. Ltd. Skilled in Java, Spring Boot,
+    REST APIs, and MySQL. Passionate about building scalable and efficient
+    applications.
+  </p>
+</section>
+
+<section id="skills" class="section">
+  <h3>Skills</h3>
+  <div class="line"></div>
+  <div class="grid">
+    <div class="card">Java</div>
+    <div class="card">Spring Boot</div>
+    <div class="card">Hibernate</div>
+    <div class="card">MySQL</div>
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JavaScript</div>
+    <div class="card">Git</div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <h3>Projects</h3>
+  <div class="line"></div>
+
+  <div class="card">
+    <strong>Student Management System</strong>
+    <p>CRUD operations using Spring Boot & Hibernate, REST APIs, MVC architecture.</p>
+  </div>
+  <br>
+  <div class="card">
+    <strong>Online Courier Service Management System</strong>
+    <p>Courier booking, tracking, role-based login with HTML, CSS & JavaScript.</p>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <h3>Contact</h3>
+  <div class="line"></div>
+  <p>Email: pranavraut585@gmail.com</p>
+  <p>Phone: 7028026569</p>
+  <p>Location: Pune, Maharashtra</p>
+</section>
+
+<footer>
+  © 2026 Pranav Raut | Java Full Stack Developer
+</footer>
+
+</main>
+</body>
+</html>
