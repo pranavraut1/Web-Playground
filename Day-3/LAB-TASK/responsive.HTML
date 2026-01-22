@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pranav Raut | Java Full Stack Developer</title>
+<title>Pranav Raut | Software Tester</title>
 
 <style>
 :root{
@@ -15,24 +15,23 @@
   --muted:#94a3b8;
 }
 
+/* RESET */
 *{
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
 }
 
 body{
   background:var(--bg);
   color:var(--text);
-  line-height:1.7;
-  overflow-x:hidden;
+  line-height:1.6;
 }
 
-/* ---------- NAV ---------- */
+/* ================= NAV ================= */
 nav{
-  background:rgba(2,6,23,.95);
-  backdrop-filter:blur(10px);
+  background:#020617;
   border-bottom:1px solid var(--border);
 }
 
@@ -43,43 +42,59 @@ nav{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  flex-wrap:wrap;
 }
 
 nav h1{
-  font-size:1.2rem;
+  font-size:2rem;
   color:var(--primary);
 }
 
 nav ul{
   display:flex;
   list-style:none;
-  gap:1.5rem;
+  gap:1.2rem;
 }
 
 nav a{
   color:var(--text);
   text-decoration:none;
-  font-weight:500;
+  font-size:0.95rem;
 }
 
 nav a:hover{
   color:var(--primary);
 }
 
-/* ---------- MAIN ---------- */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+
+.hamburger span{
+  width:25px;
+  height:3px;
+  background:var(--text);
+  margin:4px 0;
+}
+
+/* ================= MAIN ================= */
 main{
   max-width:1200px;
   margin:auto;
-  padding:4rem 1rem;
+  padding:3rem 1rem;
 }
 
-/* ---------- HERO ---------- */
+/* ================= HERO ================= */
 .hero{
   margin-bottom:3rem;
 }
 
 .hero h2{
-  font-size:2.8rem;
+  font-size:2.6rem;
   background:linear-gradient(135deg,#818cf8,#a78bfa);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -87,60 +102,67 @@ main{
 
 .hero p{
   color:var(--muted);
-  max-width:650px;
-  margin-top:.5rem;
+  margin-top:.6rem;
 }
 
-/* ---------- SECTION ---------- */
+/* ================= SECTION ================= */
 .section{
   background:var(--card);
   border:1px solid var(--border);
-  border-radius:14px;
+  border-radius:12px;
   padding:1.5rem;
   margin-bottom:2rem;
 }
 
 .section h3{
-  margin-bottom:.8rem;
+  margin-bottom:.5rem;
 }
 
 .line{
-  width:70px;
+  width:60px;
   height:4px;
   background:linear-gradient(90deg,#6366f1,#8b5cf6);
   border-radius:4px;
   margin-bottom:1rem;
 }
 
-/* ---------- GRID ---------- */
+/* ================= GRID ================= */
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
   gap:1rem;
 }
 
 .card{
-  background:rgba(15,23,42,.7);
+  background:#0f172a;
   border:1px solid var(--border);
   padding:1rem;
-  border-radius:12px;
+  border-radius:10px;
 }
 
-/* ---------- FOOTER ---------- */
+/* ================= FOOTER ================= */
 footer{
   text-align:center;
   color:var(--muted);
   border-top:1px solid var(--border);
-  padding:1.5rem;
+  padding:1.2rem;
   margin-top:3rem;
+  font-size:.9rem;
 }
 
-/* ---------- MOBILE RESPONSIVE (IMPORTANT) ---------- */
-@media (max-width: 600px){
+/* ================= MOBILE ================= */
+@media (max-width:768px){
+  .hamburger{display:flex;}
 
-  main{
-    max-width:100%;
-    padding:2rem 1rem;
+  nav ul{
+    display:none;
+    flex-direction:column;
+    width:100%;
+    margin-top:.8rem;
+  }
+
+  nav ul.active{
+    display:flex;
   }
 
   .nav-wrap{
@@ -148,24 +170,12 @@ footer{
     text-align:center;
   }
 
-  nav ul{
-    flex-direction:column;
-    width:100%;
-    gap:0.8rem;
-    margin-top:0.7rem;
+  .hero{
+    text-align:center;
   }
 
   .hero h2{
-    font-size:1.7rem;
-    text-align:center;
-  }
-
-  .hero p{
-    text-align:center;
-  }
-
-  .section{
-    width:100%;
+    font-size:2rem;
   }
 
   .grid{
@@ -177,12 +187,18 @@ footer{
 
 <body>
 
+<!-- NAV -->
 <nav>
   <div class="nav-wrap">
-  
+    <h1>Pranav Raut</h1>
+    <button class="hamburger">
+      <span></span><span></span><span></span>
+    </button>
     <ul>
       <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -191,64 +207,125 @@ footer{
 
 <main>
 
+<!-- HERO -->
 <section class="hero">
-  <h2>Pranav Rajendra Raut</h2>
-  <p>Java Full Stack Developer</p>
+  <h2>Software Tester</h2>
+  <p>Manual & Automation Testing | Java | Selenium | Playwright</p>
 </section>
 
+<!-- ABOUT -->
 <section id="about" class="section">
   <h3>About</h3>
   <div class="line"></div>
   <p>
-    Highly motivated Java Full Stack Developer with 6+ months of internship
-    experience at Sphinx Solutions Pvt. Ltd. Skilled in Java, Spring Boot,
-    REST APIs, and MySQL. Passionate about building scalable and efficient
-    applications.
+    Aspiring Software Tester with strong foundation in OOPs, Java, SQL,
+    and testing methodologies. Hands-on experience in Manual Testing
+    and Automation Testing using Selenium (Java) and Playwright.
+    Strong understanding of SDLC, STLC and defect lifecycle.
   </p>
 </section>
 
+<!-- EDUCATION -->
+<section id="education" class="section">
+  <h3>Education</h3>
+  <div class="line"></div>
+
+  <div class="card">
+    <strong>MCA – Master of Computer Application</strong>
+    <p>Modern College of Engineering, Pune</p>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <strong>BSc – Bachelor of Science</strong>
+    <p>New Arts College, AhilyaNagar</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
 <section id="skills" class="section">
   <h3>Skills</h3>
   <div class="line"></div>
   <div class="grid">
-    <div class="card">Java</div>
-    <div class="card">Spring Boot</div>
-    <div class="card">Hibernate</div>
-    <div class="card">MySQL</div>
-    <div class="card">HTML</div>
-    <div class="card">CSS</div>
+    <div class="card">Core Java</div>
     <div class="card">JavaScript</div>
-    <div class="card">Git</div>
+    <div class="card">SQL</div>
+    <div class="card">HTML & CSS</div>
+    <div class="card">Spring Boot</div>
+    <div class="card">REST APIs</div>
+    <div class="card">Selenium (Java)</div>
+    <div class="card">Playwright</div>
+    <div class="card">Manual Testing</div>
+    <div class="card">Git & GitHub</div>
   </div>
 </section>
 
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <h3>Experience</h3>
+  <div class="line"></div>
+
+  <div class="card">
+    <strong>Trainee – Sphinx Solutions Pvt. Ltd.</strong>
+    <p><em>May 2025 – Nov 2025</em></p>
+    <ul style="margin-left:1.2rem; margin-top:.6rem;">
+      <li>Automated Amazon Vendor Central workflows using Java & Playwright</li>
+      <li>Automated login, navigation, invoice generation and downloads</li>
+      <li>Stored extracted data using MySQL (CRUD & joins)</li>
+      <li>Implemented retry logic, exception handling & logging</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
 <section id="projects" class="section">
   <h3>Projects</h3>
   <div class="line"></div>
 
   <div class="card">
-    <strong>Student Management System</strong>
-    <p>CRUD operations using Spring Boot & Hibernate, REST APIs, MVC architecture.</p>
-  </div>
-  <br>
-  <div class="card">
     <strong>Online Courier Service Management System</strong>
-    <p>Courier booking, tracking, role-based login with HTML, CSS & JavaScript.</p>
+    <p>
+      Technologies: Core Java, MySQL, HTML, CSS, JavaScript
+    </p>
+    <p>
+      Web-based system for booking, tracking and managing courier deliveries
+      with role-based access.
+    </p>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <strong>Student Management System</strong>
+    <p>
+      Technologies: Spring Boot, REST API, Hibernate, MySQL
+    </p>
+    <p>
+      Full-stack CRUD application following MVC architecture.
+    </p>
   </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact" class="section">
   <h3>Contact</h3>
   <div class="line"></div>
   <p>Email: pranavraut585@gmail.com</p>
   <p>Phone: 7028026569</p>
-  <p>Location: Pune, Maharashtra</p>
+  <p>Location: Baner, Pune (MH)</p>
 </section>
 
+</main>
+
 <footer>
-  © 2026 Pranav Raut | Java Full Stack Developer
+  © 2026 Pranav Raut | Software Tester
 </footer>
 
-</main>
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const navUl = document.querySelector('nav ul');
+
+  hamburger.addEventListener('click', () => {
+    navUl.classList.toggle('active');
+  });
+</script>
+
 </body>
 </html>
