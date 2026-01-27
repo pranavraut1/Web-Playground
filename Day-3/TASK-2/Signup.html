@@ -1,179 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Accessible Signup</title>
-  <style>
-    * { box-sizing: border-box; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analog World Clock</title>
 
+  <style>
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: #f5f7fa;
       margin: 0;
-      padding: 2rem;
-      line-height: 1.5;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      color: #333;
     }
 
     h1 {
       text-align: center;
-      margin-bottom: 0.5rem;
+      margin: 20px 0;
     }
 
-    form {
-      max-width: 520px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+      justify-items: center;
     }
 
-    #formHelp {
+    .clock-box {
       text-align: center;
-      color: #555;
-      margin-bottom: 1.5rem;
-      font-size: 0.95rem;
     }
 
-    fieldset {
-      border: 1px solid #d0d7de;
-      border-radius: 6px;
-      padding: 1rem 1.2rem 1.2rem;
-      margin-bottom: 1.5rem;
+    .clock {
+      width: 160px;
+      height: 160px;
+      border: 4px solid #1d4ed8;
+      border-radius: 50%;
+      position: relative;
+      background: #fff;
+      margin-bottom: 10px;
     }
 
-    legend {
-      padding: 0 0.5rem;
-      font-weight: 600;
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform-origin: bottom;
+      transform: translateX(-50%) rotate(0deg);
     }
 
-    .field {
-      margin-bottom: 1.2rem;
+    .hour {
+      height: 40px;
+      width: 5px;
+      background: #333;
     }
 
-    label {
-      display: block;
-      margin-bottom: 0.3rem;
-      font-weight: 600;
+    .minute {
+      height: 55px;
+      width: 4px;
+      background: #555;
     }
 
-    input[type="text"],
-    input[type="email"],
-    input[type="password"] {
-      width: 100%;
-      padding: 0.65rem 0.7rem;
-      font-size: 1rem;
-      border: 1px solid #b6bec9;
-      border-radius: 4px;
+    .second {
+      height: 65px;
+      width: 2px;
+      background: red;
     }
 
-    input[type="checkbox"] {
-      margin-right: 0.4rem;
+    .center-dot {
+      width: 8px;
+      height: 8px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
 
-    .hint {
-      margin-top: 0.25rem;
-      font-size: 0.85rem;
-      color: #6a737d;
+    .city {
+      font-weight: bold;
     }
 
-    input:focus,
-    button:focus {
-      outline: 3px solid #6b9cff;
-      outline-offset: 2px;
+    .country {
+      font-size: 13px;
+      color: #666;
     }
 
-    button {
-      width: 100%;
-      padding: 0.75rem;
-      font-size: 1rem;
-      font-weight: 600;
-      background: #0d6efd;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #0b5ed7;
-    }
-
-    .terms {
-      display: flex;
-      align-items: flex-start;
-      margin-bottom: 1.5rem;
-    }
-
-    .terms label {
-      font-weight: 500;
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 1rem;
-      }
-      form {
-        padding: 1.5rem;
-      }
+    footer {
+      text-align: center;
+      margin: 20px;
+      font-size: 14px;
+      color: #777;
     }
   </style>
 </head>
+
 <body>
-  <h1>Signup From</h1>
 
-  <form action="#" method="post" novalidate aria-describedby="formHelp">
-    <p id="formHelp">All fields marked * are required.</p>
+<h1>Analog World Clock</h1>
 
-    <fieldset>
-      <legend>Personal Information</legend>
+<div class="container">
 
-      <div class="field">
-        <label for="name">Full name *</label>
-        <input id="name" name="name" type="text" required aria-required="true" />
-      </div>
-
-      <div class="field">
-        <label for="email">Email address *</label>
-        <input id="email" name="email" type="email" required aria-required="true" aria-describedby="emailHint" />
-        <div id="emailHint" class="hint">We will never share your email.</div>
-      </div>
-
-      <div class="field">
-        <label for="phone">Phone number *</label>
-        <input id="phone" name="phone" type="tel" required aria-required="true" aria-describedby="phoneHint" />
-        <div id="phoneHint" class="hint">Enter a valid phone number.</div>
-      </div>
-
-      <div class="field">
-        <label for="dob">Date of birth *</label>
-        <input id="dob" name="dob" type="date" required aria-required="true" />
-      </div>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Account Details</legend>
-
-      <div class="field">
-        <label for="password">Password *</label>
-        <input id="password" name="password" type="password" required minlength="8" aria-required="true" aria-describedby="passwordHint" />
-        <div id="passwordHint" class="hint">At least 8 characters.</div>
-      </div>
-
-      <div class="field">
-        <label for="confirm">Confirm password *</label>
-        <input id="confirm" name="confirm" type="password" required aria-required="true" />
-      </div>
-    </fieldset>
-
-    <div class="terms">
-      <input id="terms" name="terms" type="checkbox" required aria-required="true" />
-      <label for="terms">I agree to the terms and conditions *</label>
+  <div class="clock-box">
+    <div class="clock" id="pune">
+      <div class="hand hour"></div>
+      <div class="hand minute"></div>
+      <div class="hand second"></div>
+      <div class="center-dot"></div>
     </div>
+    <div class="city">Pune</div>
+    <div class="country">India</div>
+  </div>
 
-    <button type="submit">Sign up</button>
-  </form>
+  <div class="clock-box">
+    <div class="clock" id="singapore">
+      <div class="hand hour"></div>
+      <div class="hand minute"></div>
+      <div class="hand second"></div>
+      <div class="center-dot"></div>
+    </div>
+    <div class="city">Singapore</div>
+    <div class="country">Singapore</div>
+  </div>
+
+  <div class="clock-box">
+    <div class="clock" id="manila">
+      <div class="hand hour"></div>
+      <div class="hand minute"></div>
+      <div class="hand second"></div>
+      <div class="center-dot"></div>
+    </div>
+    <div class="city">Manila</div>
+    <div class="country">Philippines</div>
+  </div>
+
+  <div class="clock-box">
+    <div class="clock" id="la">
+      <div class="hand hour"></div>
+      <div class="hand minute"></div>
+      <div class="hand second"></div>
+      <div class="center-dot"></div>
+    </div>
+    <div class="city">Los Angeles</div>
+    <div class="country">USA</div>
+  </div>
+
+  <div class="clock-box">
+    <div class="clock" id="cali">
+      <div class="hand hour"></div>
+      <div class="hand minute"></div>
+      <div class="hand second"></div>
+      <div class="center-dot"></div>
+    </div>
+    <div class="city">Cali</div>
+    <div class="country">Colombia</div>
+  </div>
+
+  <div class="clock-box">
+    <div class="clock" id="atlanta">
+      <div class="hand hour"></div>
+      <div class="hand minute"></div>
+      <div class="hand second"></div>
+      <div class="center-dot"></div>
+    </div>
+    <div class="city">Atlanta</div>
+    <div class="country">USA</div>
+  </div>
+
+  <div class="clock-box">
+    <div class="clock" id="london">
+      <div class="hand hour"></div>
+      <div class="hand minute"></div>
+      <div class="hand second"></div>
+      <div class="center-dot"></div>
+    </div>
+    <div class="city">London</div>
+    <div class="country">UK</div>
+  </div>
+
+</div>
+
+<footer>
+  Analog clocks using HTML, CSS and JavaScript
+</footer>
+
+<script>
+  function updateClock(clockId, timeZone) {
+    var now = new Date(
+      new Date().toLocaleString("en-US", { timeZone: timeZone })
+    );
+
+    var seconds = now.getSeconds();
+    var minutes = now.getMinutes();
+    var hours = now.getHours();
+
+    var secondDeg = seconds * 6;
+    var minuteDeg = minutes * 6;
+    var hourDeg = (hours % 12) * 30 + minutes * 0.5;
+
+    var clock = document.getElementById(clockId);
+    clock.querySelector(".second").style.transform =
+      "translateX(-50%) rotate(" + secondDeg + "deg)";
+    clock.querySelector(".minute").style.transform =
+      "translateX(-50%) rotate(" + minuteDeg + "deg)";
+    clock.querySelector(".hour").style.transform =
+      "translateX(-50%) rotate(" + hourDeg + "deg)";
+  }
+
+  function updateAllClocks() {
+    updateClock("pune", "Asia/Kolkata");
+    updateClock("singapore", "Asia/Singapore");
+    updateClock("manila", "Asia/Manila");
+    updateClock("la", "America/Los_Angeles");
+    updateClock("cali", "America/Bogota");
+    updateClock("atlanta", "America/New_York");
+    updateClock("london", "Europe/London");
+  }
+
+  updateAllClocks();
+  setInterval(updateAllClocks, 1000);
+</script>
+
 </body>
 </html>
