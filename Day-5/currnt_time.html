@@ -13,7 +13,6 @@
   font-family:Inter, Segoe UI, Arial, sans-serif;
 }
 
-/* ===== LIGHT BLUE BACKGROUND ===== */
 body{
   min-height:100vh;
   background:linear-gradient(135deg,#dbeafe,#bfdbfe);
@@ -23,7 +22,6 @@ body{
   padding:16px;
 }
 
-/* ===== GLASS CONTAINER ===== */
 .frame{
   width:100%;
   max-width:1150px;
@@ -36,7 +34,6 @@ body{
   border:1px solid rgba(255,255,255,0.15);
 }
 
-/* ===== HEADER ===== */
 .header{
   display:flex;
   justify-content:space-between;
@@ -49,13 +46,11 @@ body{
   font-size:14px;
   color:#c7d2fe;
 }
-
 .greet strong{
   font-size:20px;
   display:block;
   color:white;
 }
-
 .date{
   font-size:13px;
   margin-top:4px;
@@ -67,38 +62,17 @@ body{
   padding:10px 18px;
   border-radius:999px;
   font-size:14px;
-  white-space:nowrap;
 }
 
-/* MOBILE */
-@media(max-width:600px){
-  .header{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-  .local{
-    align-self:center;
-  }
-}
-
-/* ===== LINE ===== */
 .line{
   height:1px;
   background:rgba(255,255,255,0.25);
   margin:22px 0;
 }
 
-/* ===== TITLE ===== */
-.title h1{
-  font-size:20px;
-}
-.title p{
-  font-size:14px;
-  margin-top:4px;
-  color:#c7d2fe;
-}
+.title h1{font-size:20px}
+.title p{font-size:14px;color:#c7d2fe;margin-top:4px}
 
-/* ===== CITIES ===== */
 .cities{
   margin-top:24px;
   display:flex;
@@ -114,27 +88,15 @@ body{
   border-radius:16px;
   text-align:center;
   cursor:pointer;
-  transition:0.3s;
-  flex-shrink:0;
+  transition:.3s;
 }
-
 .city:hover{
   background:rgba(255,255,255,0.25);
   transform:translateY(-4px);
 }
+.city strong{font-size:15px;display:block}
+.city span{font-size:17px;margin-top:8px;display:block}
 
-.city strong{
-  font-size:15px;
-  display:block;
-}
-
-.city span{
-  font-size:17px;
-  margin-top:8px;
-  display:block;
-}
-
-/* ===== CLOCK ===== */
 .clock-area{
   display:flex;
   justify-content:center;
@@ -156,12 +118,11 @@ body{
   font-weight:600;
   transform:translate(-50%,-50%);
 }
-.n12{top:10%; left:50%}
-.n3{top:50%; left:90%}
-.n6{top:90%; left:50%}
-.n9{top:50%; left:10%}
+.n12{top:10%;left:50%}
+.n3{top:50%;left:90%}
+.n6{top:90%;left:50%}
+.n9{top:50%;left:10%}
 
-/* HANDS */
 .hand{
   position:absolute;
   bottom:50%;
@@ -169,22 +130,10 @@ body{
   transform-origin:bottom;
   transform:translateX(-50%);
 }
-.hour{height:28%; width:6px; background:white}
-.minute{height:38%; width:4px; background:#93c5fd}
-.second{height:45%; width:2px; background:#f87171}
+.hour{height:28%;width:6px;background:white}
+.minute{height:38%;width:4px;background:#93c5fd}
+.second{height:45%;width:2px;background:#f87171}
 
-.dot{
-  width:10px;
-  height:10px;
-  background:white;
-  border-radius:50%;
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-}
-
-/* ===== LABEL ===== */
 .label{
   margin-top:18px;
   text-align:center;
@@ -192,7 +141,6 @@ body{
   color:#e0e7ff;
 }
 
-/* ===== FOOTER ===== */
 .footer{
   margin-top:36px;
   padding-top:18px;
@@ -217,10 +165,10 @@ body{
   <div class="header">
     <div class="greet">
       Hello
-     <strong>Welcome to World Clock 🌍</strong>
+      <strong>Welcome to World Clock 🌍</strong>
       <div class="date" id="date"></div>
     </div>
-    <div class="local" id="localTime">Local Time: --:--:--</div>
+    <div class="local" id="localTime"></div>
   </div>
 
   <div class="line"></div>
@@ -249,12 +197,10 @@ body{
       <div class="hand hour" id="hour"></div>
       <div class="hand minute" id="minute"></div>
       <div class="hand second" id="second"></div>
-      <div class="dot"></div>
     </div>
   </div>
 
-  <div class="label" id="label">📍 Currently Showing: Pune</div>
-
+  <div class="label" id="label"></div>
 
   <div class="footer">
     © 2026 World Clock Dashboard
@@ -264,30 +210,35 @@ body{
 </div>
 
 <script>
-let zone="Asia/Kolkata";
+let zone = "Asia/Kolkata";
+let zoneName = "Pune";
 
-function setZone(z,name){
-  zone=z;
-  label.innerText="Showing: "+name;
+function setZone(z, name){
+  zone = z;
+  zoneName = name;
 }
 
 function update(){
-  const now=new Date();
-  localTime.innerText="Local Time: "+now.toLocaleTimeString();
-  date.innerText=now.toDateString();
+  const now = new Date();
 
-  pune.innerText=now.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"});
-  singapore.innerText=now.toLocaleTimeString("en-SG",{timeZone:"Asia/Singapore"});
-  manila.innerText=now.toLocaleTimeString("en-PH",{timeZone:"Asia/Manila"});
-  la.innerText=now.toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles"});
-  cali.innerText=now.toLocaleTimeString("en-CO",{timeZone:"America/Bogota"});
-  atlanta.innerText=now.toLocaleTimeString("en-US",{timeZone:"America/New_York"});
-  london.innerText=now.toLocaleTimeString("en-GB",{timeZone:"Europe/London"});
+  localTime.innerText = "Local Time: " + now.toLocaleTimeString();
+  date.innerText = now.toDateString();
 
-  const t=new Date(now.toLocaleString("en-US",{timeZone:zone}));
-  second.style.transform=`translateX(-50%) rotate(${t.getSeconds()*6}deg)`;
-  minute.style.transform=`translateX(-50%) rotate(${t.getMinutes()*6}deg)`;
-  hour.style.transform=`translateX(-50%) rotate(${(t.getHours()%12)*30+t.getMinutes()*0.5}deg)`;
+  pune.innerText = now.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"});
+  singapore.innerText = now.toLocaleTimeString("en-SG",{timeZone:"Asia/Singapore"});
+  manila.innerText = now.toLocaleTimeString("en-PH",{timeZone:"Asia/Manila"});
+  la.innerText = now.toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles"});
+  cali.innerText = now.toLocaleTimeString("en-CO",{timeZone:"America/Bogota"});
+  atlanta.innerText = now.toLocaleTimeString("en-US",{timeZone:"America/New_York"});
+  london.innerText = now.toLocaleTimeString("en-GB",{timeZone:"Europe/London"});
+
+  const t = new Date(now.toLocaleString("en-US",{timeZone:zone}));
+
+  second.style.transform = `translateX(-50%) rotate(${t.getSeconds()*6}deg)`;
+  minute.style.transform = `translateX(-50%) rotate(${t.getMinutes()*6}deg)`;
+  hour.style.transform = `translateX(-50%) rotate(${(t.getHours()%12)*30 + t.getMinutes()*0.5}deg)`;
+
+  label.innerText = "📍 Currently Showing: " + zoneName;
 }
 
 update();
